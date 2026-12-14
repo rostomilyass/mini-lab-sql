@@ -1,0 +1,26 @@
+KIT MYSQL + DOCKER
+==================
+
+Contenu du dossier
+  compose.yaml            -> description du conteneur MySQL
+  .env                    -> mots de passe, nom de la base, ports
+  init/00-privileges.sql  -> droits de l'utilisateur "dev" (1re création seulement)
+  init/01-schema.sql      -> tables + données d'exemple (1re création seulement)
+  sql/exemples.sql        -> requêtes à tester dans VS Code
+  php/test-connexion.php  -> test de connexion PDO
+
+Démarrage rapide (Docker Desktop doit être lancé)
+  1. Ouvrir ce dossier dans VS Code (Fichier > Ouvrir le dossier)
+  2. Ouvrir le terminal intégré (Ctrl+`)
+  3. docker compose up -d
+  4. docker compose ps        -> attendre "(healthy)"
+
+Connexion depuis VS Code / PHP
+  Hôte : 127.0.0.1   Port : 3306
+  Utilisateur : dev  Mot de passe : dev_secret_123   Base : bibliotheque
+  (root / root_secret_123 pour l'administrateur)
+
+Tout le détail et le dépannage : voir le guide PDF.
+
+ATTENTION Windows : le fichier s'appelle ".env" (sans .txt).
+Si votre explorateur cache les extensions, vérifiez-le dans VS Code.
